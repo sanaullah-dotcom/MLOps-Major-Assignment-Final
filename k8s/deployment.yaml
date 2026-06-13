@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: face-classifier-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: face-classifier
+
+  template:
+    metadata:
+      labels:
+        app: face-classifier
+
+    spec:
+      containers:
+      - name: face-classifier
+        image: sanaullahfile/face-classifier:v1
+
+        ports:
+        - containerPort: 5000
